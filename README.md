@@ -1,9 +1,10 @@
 # `pftlib`: Header-Only C++20 Prime-Field Transform Library with Lean 4 Vector Conformance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25442513.svg)](https://doi.org/10.5281/zenodo.25442513)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.0.0` (December 20, 2026)  
+**Version:** `1.0.0` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25442513`](https://doi.org/10.5281/zenodo.25442513) (Concept DOI: [`10.5281/zenodo.25442512`](https://doi.org/10.5281/zenodo.25442512))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Companion Lean Proofs:** [`parametric-circle-ntt-fft-lean4`](https://doi.org/10.5281/zenodo.25440585)  
 **Scope & Non-Claims:** Portable header-only ISO C++20 library (`include/pft/{field,ntt,circle,pft}.hpp`) implementing lab-defined Mersenne-31 circle FFT/LDE/vanishing polynomial, BabyBear radix-16 NTT/INTT, and Goldilocks NTT/INTT directly from gated pure-`Init` Lean `4.37.0` definitions. **No claim is made about Plonky3, ICICLE, Stwo, or any external library, and no throughput claim is made in this v1.0.0 conformance release.** **Priority is unassessed.**

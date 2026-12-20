@@ -4,6 +4,7 @@ type: software
 title: "pftlib: Header-Only C++20 Prime-Field Transform Library with Dual-ISA Lean 4 Vector Conformance"
 version: 1.0.0
 date-released: 2026-12-20
+doi: "10.5281/zenodo.25442513"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/pftlib"
 authors:
