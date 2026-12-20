@@ -1,0 +1,22 @@
+\begin{thebibliography}{1}
+
+\bibitem{CooleyTukey1965}
+James~W. Cooley and John~W. Tukey.
+\newblock An algorithm for the machine calculation of complex {Fourier} series.
+\newblock {\em Mathematics of Computation}, 19(90):297--301, 1965.
+\newblock \url{https://doi.org/10.1090/S0025-5718-1965-0178586-1}.
+
+\bibitem{Crick2026paramntt}
+Keven Crick.
+\newblock Parametric radix-16 prime-field {NTTs}, cyclic and negacyclic
+  convolutions, and circle-domain {FFTs} in pure {Lean 4}.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25440585},
+  December 2026.
+
+\bibitem{Habock2024circle}
+Ulrich Hab{\"o}ck, David Levit, and Shahar Papini.
+\newblock Circle {STARKs}.
+\newblock IACR Cryptology ePrint Archive, Report 2024/278,
+  \url{https://eprint.iacr.org/2024/278}, 2024.
+
+\end{thebibliography}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use pftlib, please cite it as below."
+type: software
+title: "pftlib: Header-Only C++20 Prime-Field Transform Library with Dual-ISA Lean 4 Vector Conformance"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/pftlib"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - prime-field transforms
+  - Mersenne-31
+  - BabyBear
+  - Goldilocks
+  - C++20
+  - Lean 4

@@ -1,0 +1,337 @@
+[
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/PrimeFields.lean",
+"def pM31Int : Int := 2147483647"
+],
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/PrimeFields.lean",
+"def pBBInt : Int := 2013265921"
+],
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/Radix16NTT.lean",
+"  ((a.1 * b.1 - a.2 * b.2) % pM31Int, (a.1 * b.2 + a.2 * b.1) % pM31Int)"
+],
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/Radix16NTT.lean",
+"  | n + 1 => cMulM31 z (cPowM31 z n)"
+],
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/Radix16NTT.lean",
+"def zetaM31 : Int × Int := (1556715293, 978592373)"
+],
+[
+"zkfield",
+"zkfield-omma-lean/ZKFieldOMMA/Radix16NTT.lean",
+"def inv16BB : Int := 1887436801"
+],
+[
+"circvan",
+"ZKFieldOMMAM31ParamRoots.lean",
+"def gM31 : Int × Int := (429496730, 858993458)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31ParamRoots.lean",
+"def zTop : Int × Int := sqAux 3 gM31"
+],
+[
+"circvan",
+"ZKFieldOMMAM31ParamRoots.lean",
+"def rootP (m : Nat) : Int × Int := sqAux (28 - 4 * m) zTop"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDefs.lean",
+"    else fpAux fuel ((b * b) % pM31Int) (e / 2) (if e % 2 = 1 then (acc * b) % pM31Int else acc)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDefs.lean",
+"def fInv (a : Int) : Int := fpAux 32 (a % pM31Int) (2147483647 - 2) 1"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDefs.lean",
+"def inv2 : Int := fInv 2"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDefs.lean",
+"def v2M (x : Int) : Int := (2 * x * x - 1) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen1.lean",
+"  | m + 1, j, x => ((if j % 2 = 1 then x else 1) * bxP m (j / 2) (v2M x)) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen1.lean",
+"def bcP (n j : Nat) (pt : Int × Int) : Int := ((if j % 2 = 1 then pt.2 else 1) * bxP n (j / 2) pt.1) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen1.lean",
+"  (sum2P (n + 1) (fun j => c j * bcP n j.val pt)) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  ⟨2 ^ (m + 1) - 1 - i.val, by have := Nat.two_pow_pos (m + 1); omega⟩"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"def foldX (m : Nat) (xs : Fin (2 ^ (m + 1)) → Int) : Fin (2 ^ m) → Int := fun i => v2M (xs (lo2 m i))"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  fun i => ((g (lo2 m i) + g (rev2 m i)) * inv2) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  fun i => ((g (lo2 m i) - g (rev2 m i)) * fInv (2 * xs (lo2 m i))) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  | 0, _, g, _ => g ⟨0, by decide⟩ % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"    if j.val % 2 = 0 then xFFT m (foldX m xs) (evenP m g) (hi2 m j)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"def xsC (n : Nat) (D : Fin (2 ^ (n + 1)) → Int × Int) : Fin (2 ^ n) → Int := fun i => (D (lo2 n i)).1"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  fun i => ((f (lo2 n i) - f (rev2 n i)) * fInv (2 * (D (lo2 n i)).2)) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen3.lean",
+"  if j.val % 2 = 0 then xFFT n (xsC n D) (evenP n f) (hi2 n j) else xFFT n (xsC n D) (oddPC n D f) (hi2 n j)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen5.lean",
+"  fun i => (g (lo2 m i) + g (rev2 m i)) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen5.lean",
+"  fun i => ((g (lo2 m i) - g (rev2 m i)) * fInv (xs (lo2 m i))) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGen5.lean",
+"  fun i => ((f (lo2 n i) - f (rev2 n i)) * fInv (D (lo2 n i)).2) % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleGroup.lean",
+"def gP (e : Nat) : Int × Int := cPowM31 gM31 e"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDomain.lean",
+"def dExp (n i : Nat) : Nat := 2 ^ (29 - n) * (2 * i + 1)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleDomain.lean",
+"def Dstd (n : Nat) (k : Fin (2 ^ (n + 1))) : Int × Int := gP (dExp n k.val)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleExt.lean",
+"  if h : j.val < 2 ^ (n + 1) then c ⟨j.val, h⟩ else 0"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleExt.lean",
+"  | b + 1, n, c => padC (n + b) (padN b n c)"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleVan.lean",
+"  | 0, x => x % pM31Int"
+],
+[
+"circvan",
+"ZKFieldOMMAM31CircleVan.lean",
+"  | t + 1, x => v2M (Zv t x)"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"def bMul (a b : Int) : Int := (a * b) % pBBInt"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"  | n + 1 => bMul z (bPow z n)"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"  | n + 1, z => sqB n (bMul z z)"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"def gBB : Int := bPow 31 15"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"def rootBB (m : Nat) : Int := sqB (27 - 4 * m) gBB"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamRoots.lean",
+"  | m + 1 => bMul inv16BB (invBB m)"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamNet.lean",
+"def nttB (m : Nat) (r c : Fin (16 ^ m)) : Int := bPow (rootBB m) ((r.val * c.val) % 16 ^ m)"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamNet.lean",
+"  (sumP m (fun c => nttB m r c * x c)) % pBBInt"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamInv.lean",
+"  (invBB m * bPow (rootBB m) (((16 ^ m - r.val) * c.val) % 16 ^ m)) % pBBInt"
+],
+[
+"bbparam",
+"ZKFieldOMMABBParamInv.lean",
+"  (sumP m (fun c => inttB m r c * y c)) % pBBInt"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Fold.lean",
+"def p : Nat := 18446744069414584321"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def res (x : Nat) : F := ⟨x % p, Nat.mod_lt _ (by decide)⟩"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def m := res (p-1)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def half := res 9223372034707292161"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def add (a b : F) := res (a.val + b.val)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def mul (a b : F) := res (a.val * b.val)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def neg (a : F) := mul m a"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"def sub (a b : F) := add a (neg b)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Ring64.lean",
+"  | n+1 => mul (pw w n) w"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Roots.lean",
+"def sq (a : F) := mul a a"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Roots.lean",
+"  | k+1, w => sq (tower k w)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Roots.lean",
+"def seed := res 1753635133440165772"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Roots.lean",
+"def root (k : Nat) := tower (32-k) seed"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  | k+1, (b,i) => if b then 2*low k i+1 else 2*low k i"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  | k+1, (b,i) => if b then high k i+2^k else high k i"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"def side (k : Nat) (v : Vec (k+1)) (b : Bool) : Vec k := fun i => v (b,i)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  let t := mul (pw w (high k q.2)) (z true q.2)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  if q.1 then sub (z false q.2) t else add (z false q.2) t"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"def unscale (k : Nat) (w : F) (j : Nat) (x : F) := mul (pw w ((2^k-1)*j)) x"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  if b then unscale (k+1) w (high k i) (mul half (sub a c)) else mul half (add a c)"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  | k+1, w, v => merge k w (fun b => ntt k (sq w) (side k v b))"
+],
+[
+"gold",
+"goldilocks-ntt-exact/Transform.lean",
+"  | k+1, w, v => fun q => intt k (sq w) (separate k w v q.1) q.2"
+]
+]

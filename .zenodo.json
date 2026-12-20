@@ -1,0 +1,23 @@
+{
+  "title": "pftlib: Header-Only C++20 Prime-Field Transform Library with Dual-ISA Lean 4 Vector Conformance",
+  "description": "Version 1.0.0. Portable header-only ISO C++20 prime-field transform library implementing lab-defined Mersenne-31 circle FFT/LDE/vanishing polynomial, BabyBear radix-16 NTT/INTT, and Goldilocks NTT/INTT directly from gated pure-Init Lean 4.37.0 definitions. Dual-ISA verified across x86_64 and aarch64: 4,544-line Lean #eval vector agreement (SHA-256 e8e23acc, 0 mismatches), 55,744-line portable -O2 conformance stream (88b38773, 0 mismatches), and 12,224-line ASan+UBSan clean stream (fdd22938). No claim about Plonky3, ICICLE, Stwo, or external libraries, and no throughput claim. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "prime-field transforms",
+    "Mersenne-31",
+    "BabyBear",
+    "Goldilocks",
+    "C++20",
+    "Lean 4"
+  ]
+}

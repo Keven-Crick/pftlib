@@ -1,0 +1,110 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={pftlib: Header-Only C++20 Prime-Field Transform Library with Lean 4 Vector Conformance},
+  pdfauthor={Keven Crick},
+  pdfsubject={Prime-Field Transforms, Mersenne-31 Circle FFT, BabyBear NTT, Goldilocks NTT, Lean 4 Conformance, C++20}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{pftlib: Header-Only C++20 Prime-Field Transform Library with Lean 4 Conformance}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} \texttt{pftlib}: Header-Only C++20 Prime-Field Transform Library\\[4pt]
+  with Dual-ISA Lean 4 Vector Conformance}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Portable ISO C++20}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+\texttt{pftlib} is a portable header-only ISO C++20 prime-field transform library (headers \nolinkurl{field.hpp}, \nolinkurl{ntt.hpp}, \nolinkurl{circle.hpp}, and \nolinkurl{pft.hpp}) implementing three prime-field transforms~\cite{CooleyTukey1965,Habock2024circle} directly from gated pure-\texttt{Init} \texttt{Lean~4.37.0} definitions~\cite{Crick2026paramntt}: (1)~a lab-defined Mersenne-31 ($p = 2^{31} - 1$) circle FFT, low-degree extension, and vanishing polynomial; (2)~a BabyBear ($p = 2^{31} - 2^{27} + 1$) radix-$16$ NTT and inverse; and (3)~a Goldilocks ($p = 2^{64} - 2^{32} + 1$) radix-$2$ NTT and inverse. Across both \texttt{x86\_64} and \texttt{aarch64}, test vectors computed directly by \texttt{Lean \#eval} from the gated Lean definitions (circle $n \le 6$, BabyBear $m \le 2$, Goldilocks $k \le 6$) match the C++ mirror stream line-for-line ($4{,}544$ lines, SHA-256 \texttt{e8e23acc\ldots}, $0$ mismatches), while the standalone library conformance suite matches across $55{,}744$ lines under portable \texttt{-O2} (\texttt{88b38773\ldots}) and $12{,}224$ lines under \texttt{ASan+UBSan} (\texttt{fdd22938\ldots}) with zero warnings and zero sanitizer reports. \textbf{No claim is made about Plonky3, ICICLE, Stwo, or any external prover library, and no throughput claim is made here. Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Conformance Scope and Non-Claims}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Engineering Conformance:} Verified identically on \texttt{x86\_64} and \texttt{aarch64} (GCC 13.3.0): $67/67$ pinned Lean definition lines matched verbatim, $4{,}544$-line Lean \texttt{\#eval} agreement (\texttt{e8e23acc\ldots}, $0$ mismatches), $55{,}744$-line \texttt{-O2} stream (\texttt{88b38773\ldots}, $0$ mismatches), and $12{,}224$-line \texttt{ASan+UBSan} stream (\texttt{fdd22938\ldots}, $0$ mismatches).
+  \item \textbf{Strict Non-Claims:} Covers the lab-defined transforms at the tested sizes only. No claim of compatibility with or advantage over \texttt{Plonky3}, \texttt{ICICLE}, \texttt{Stwo}, or any other external library is made; no hardware throughput claim is made in this v1.0.0 conformance release. Dated December~20, 2026; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+\section{Dual-ISA Conformance Matrix}
+\label{sec:matrix}
+
+\begin{table}[!htbp]
+\centering
+\caption{Byte-identical cross-ISA (\texttt{x86\_64} == \texttt{aarch64}) conformance streams verified for \texttt{pftlib} v1.0.0.}
+\label{tab:streams}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}lrrl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stream} & \textbf{Lines} & \textbf{Mismatches} & \textbf{SHA-256 (\texttt{x86}=\texttt{arm})} & \textbf{Tested Domain} \\
+\midrule
+Lean \texttt{\#eval} vs.\ C++ mirror & $4{,}544$ & $0$ & \texttt{e8e23acc\ldots} & Circle $n \le 6$; BabyBear $m \le 2$; Goldilocks $k \le 6$ \\
+\rowcolor{RowShade}
+Portable \texttt{-O2} mirror vs.\ lib & $55{,}744$ & $0$ & \texttt{88b38773\ldots} & Circle $n \le 9$ + LDE/Zv; BabyBear $m \le 3$; Goldilocks $k \le 12$ \\
+\texttt{ASan+UBSan} mirror vs.\ lib & $12{,}224$ & $0$ & \texttt{fdd22938\ldots} & Circle $n \le 7$; BabyBear $m \le 2$; Goldilocks $k \le 10$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
